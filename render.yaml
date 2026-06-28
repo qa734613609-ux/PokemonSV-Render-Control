@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: pokemon-sv-render-control
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: CONTROL_TOKEN
+        generateValue: true
+      - key: NODE_ENV
+        value: production

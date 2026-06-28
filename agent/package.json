@@ -1,0 +1,16 @@
+{
+  "name": "pokemon-sv-local-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local Windows agent for Pokemon SV Render Control.",
+  "main": "local-agent.js",
+  "scripts": {
+    "start": "node local-agent.js",
+    "start:sysbot": "node local-agent.js",
+    "install:serial": "npm install serialport @serialport/parser-readline"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {}
+}

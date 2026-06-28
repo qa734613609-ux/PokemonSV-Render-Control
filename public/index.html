@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokemon SV Render Control</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1>Pokemon SV Render Control</h1>
+        <p>Render 云端任务队列，本地 agent 执行 Switch 按键。</p>
+      </div>
+      <div class="status" id="connectionStatus">未连接</div>
+    </header>
+
+    <section class="band auth-band">
+      <label>
+        Render Token
+        <input id="tokenInput" type="password" autocomplete="off" placeholder="CONTROL_TOKEN">
+      </label>
+      <label>
+        目标
+        <input id="targetInput" value="default" maxlength="64">
+      </label>
+      <button id="saveTokenButton" type="button">保存并刷新</button>
+    </section>
+
+    <section class="grid">
+      <form class="panel" id="taskForm">
+        <div class="panel-head">
+          <h2>新建任务</h2>
+          <span id="presetCount">0 个预设</span>
+        </div>
+
+        <label>
+          预设
+          <select id="presetSelect"></select>
+        </label>
+
+        <div class="form-row">
+          <label>
+            循环次数
+            <input id="repeatInput" type="number" min="0" max="999999" value="1">
+          </label>
+          <label>
+            速度%
+            <input id="speedInput" type="number" min="25" max="300" value="100">
+          </label>
+        </div>
+
+        <label>
+          任务标题
+          <input id="titleInput" maxlength="80" value="手动脚本">
+        </label>
+
+        <label>
+          脚本
+          <textarea id="scriptInput" spellcheck="false"></textarea>
+        </label>
+
+        <div class="actions">
+          <button class="primary" type="submit">发送到 Render</button>
+          <button type="button" id="stopButton">发送全松开</button>
+        </div>
+      </form>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>本地 Agent</h2>
+          <button id="refreshButton" type="button">刷新</button>
+        </div>
+        <div id="agents" class="agents"></div>
+
+        <div class="panel-head second">
+          <h2>任务队列</h2>
+          <span id="taskCount">0 个任务</span>
+        </div>
+        <div id="tasks" class="tasks"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Simple Tera Raid confirmation helper.
+PRESS A 120
+WAIT 2500
+PRESS A 120
+WAIT 3500
+PRESS B 120
+WAIT 1200

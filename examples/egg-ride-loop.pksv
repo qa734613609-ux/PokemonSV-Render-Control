@@ -1,0 +1,6 @@
+# Ride loop for egg hatching in an open area.
+LSTICK 100 0 900
+LSTICK 0 100 900
+LSTICK -100 0 900
+LSTICK 0 -100 900
+WAIT 120
